@@ -1,15 +1,14 @@
 {
     "name": "resist/device",
-    "description": "Simple mobile detector",
-    "license": "MIT",
+    "description": "Simple mobile detector for Symfony + Twig",
+    "license": "GPL-3.0-only",
     "type": "library",
-    "minimum-stability": "dev",
     "autoload": {
         "classmap": ["src"]
     },
     "require": {
-        "php": "^8.2",
-        "symfony/http-foundation": "^5.4|^6.0|^7.0",
-        "twig/twig": "^3.3"
+        "php": "^8.3",
+        "symfony/http-foundation": "^7.1|^8.0",
+        "twig/twig": "^3.15"
     }
 }

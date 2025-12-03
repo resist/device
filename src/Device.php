@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /**
  * Device: Simple mobile detector for Symfony
- * https://github.com/r3sist/device
+ * (c) 2021-2025 resist
  */
 
 namespace resist\Device;

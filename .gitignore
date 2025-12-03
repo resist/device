@@ -1,3 +1,5 @@
+# .gitignore file for resist/device
+
 composer.lock
 vendor/
 .idea/

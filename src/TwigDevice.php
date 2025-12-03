@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /**
- * TwigDevice: Twig extension of resist/device mobile detector for Symfony
- * https://github.com/r3sist/device
+ * Device: Simple mobile detector for Symfony
+ * (c) 2021-2025 resist
  */
 
 namespace resist\Device;
