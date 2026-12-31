@@ -1,14 +1,32 @@
 {
     "name": "resist/device",
-    "description": "Simple mobile detector for Symfony + Twig",
-    "license": "GPL-3.0-only",
+    "description": "Simple server-side mobile detector for Symfony + Twig.",
+    "keywords": ["mobile", "detection", "user-agent", "client-hints", "symfony", "twig"],
+    "homepage": "https://github.com/resist/device",
+    "license": "Unlicense",
     "type": "library",
+    "authors": [
+        {
+            "name": "resist",
+            "homepage": "https://resist.hu"
+        }
+    ],
     "autoload": {
-        "classmap": ["src"]
+        "psr-4": {
+            "resist\\Device\\": "src/"
+        }
     },
     "require": {
-        "php": "^8.3",
-        "symfony/http-foundation": "^7.1|^8.0",
-        "twig/twig": "^3.15"
+        "php": "^8.5",
+        "symfony/http-foundation": "^8.2",
+        "twig/twig": "^3.32"
+    },
+    "require-dev": {
+        "nette/tester": "^2.7",
+        "phpstan/phpstan": "^2.3"
+    },
+    "scripts": {
+        "test": "tester tests/ -C",
+        "phpstan": "phpstan analyse"
     }
 }

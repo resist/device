@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 /**
  * Device: Simple mobile detector for Symfony
- * (c) 2021-2025 resist
+ * (c) 2021-2026 resist
  */
 
 namespace resist\Device;
@@ -10,38 +10,49 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * This class is based on Fat Free Framework's Audit class.
- * @see https://github.com/bcosca/fatfree/blob/master/lib/audit.php
+ * Detects phones from the request headers. Tablets and "desktop site" mode count as desktop.
+ *
+ * 1. `Sec-CH-UA-Mobile` client hint (Chromium based browsers over HTTPS): `?1` is mobile, `?0` is not.
+ * 2. Otherwise the `User-Agent` contains `Mobi` (MDN recommendation), except iPads.
  */
-class Device
+final class Device
 {
-    public const UA_MOBILE = 'mobi|android|blackberry|phone|ipod|palm|windows\s+ce';
-//    const UA_DESKTOP = 'bsd|linux|os\s+[x9]|solaris|windows';
-//    const UA_BOT = 'bot|crawl|slurp|spider';
+    public const string UA_MOBILE = '/mobi/i';
+    public const string UA_TABLET = '/ipad/i';
 
-    /**
-     * @var array<string, string> $headers
-     */
-    private array $headers;
+    /** @var \WeakMap<Request, bool> */
+    private \WeakMap $cache;
 
     public function __construct(
-        RequestStack $requestStack
+        private readonly RequestStack $requestStack,
     )
     {
-        $request = $requestStack->getCurrentRequest()??(new Request());
-        array_change_key_case($this->headers = $request->headers->all());
-    }
-
-    private function getAgent():string
-    {
-        return $this->headers['x-operamini-phone-ua'][0]
-            ?? ($this->headers['x-skyfire-phone'][0]
-                ?? ($this->headers['user-agent'][0]
-                    ?? ''));
+        $this->cache = new \WeakMap();
     }
 
     public function isMobile(): bool
     {
-        return (bool)preg_match('/('.self::UA_MOBILE.')/i',$this->getAgent());
+        $request = $this->requestStack->getMainRequest();
+        if ($request === null) {
+            return false;
+        }
+
+        return $this->cache[$request] ??= self::isMobileRequest($request);
+    }
+
+    public static function isMobileRequest(Request $request): bool
+    {
+        $hint = $request->headers->get('sec-ch-ua-mobile');
+        if ($hint === '?1') {
+            return true;
+        }
+        if ($hint === '?0') {
+            return false;
+        }
+
+        $agent = $request->headers->get('user-agent') ?? '';
+
+        return preg_match(self::UA_MOBILE, $agent) === 1
+            && preg_match(self::UA_TABLET, $agent) !== 1;
     }
 }
